@@ -10,6 +10,7 @@ from app.bot import close_bot, dp, get_bot
 from app.config import get_settings
 from app.db import get_db
 from app.services.polls import post_daily_fajr_poll
+from app.services.stats import get_weekly_leaderboard_text
 
 
 @asynccontextmanager
@@ -86,3 +87,27 @@ async def trigger_fajr_poll(
         chat_id=settings.group_chat_id,
         tz=settings.tz,
     )
+
+
+@app.post("/jobs/weekly-leaderboard")
+async def trigger_weekly_leaderboard(
+    db: AsyncSession = Depends(get_db),
+    x_job_secret: str | None = Header(default=None, alias="X-Job-Secret"),
+) -> dict[str, str]:
+    """Post the Saturday-to-Friday weekly leaderboard to the target group."""
+    _verify_job_secret(x_job_secret)
+    settings = get_settings()
+    if settings.group_chat_id == 0:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="GROUP_CHAT_ID is not configured.",
+        )
+
+    text = await get_weekly_leaderboard_text(
+        db,
+        chat_id=settings.group_chat_id,
+        tz=settings.tz,
+    )
+    bot = get_bot()
+    await bot.send_message(chat_id=settings.group_chat_id, text=text)
+    return {"status": "posted"}
