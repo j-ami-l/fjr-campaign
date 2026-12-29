@@ -13,10 +13,10 @@
 - **Check:** tables exist in Neon; a duplicate `(chat_id, prayer_date)` is rejected
 
 ## 3. Telegram
-- [ ] Create the bot with BotFather and add it to a test group
-- [ ] Add the webhook route with secret check
-- [ ] Set the webhook with `message` and `poll_answer` updates
-- [ ] Add `/start`
+- [x] Create the bot with BotFather and add it to a test group
+- [x] Add the webhook route with secret check
+- [x] Set the webhook with `message` and `poll_answer` updates
+- [x] Add `/start`
 - **Check:** `/start` replies; a wrong secret is rejected
 
 ## 4. Polls and votes

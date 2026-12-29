@@ -1,9 +1,10 @@
 from aiogram import Bot, Dispatcher, Router
 from aiogram.filters import CommandStart
-from aiogram.types import Message
+from aiogram.types import Message, PollAnswer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.services.polls import handle_poll_answer
 from app.services.users import upsert_user
 
 router = Router()
@@ -76,3 +77,11 @@ async def handle_start(message: Message, session: AsyncSession) -> None:
         "/leaderboard - this week's rankings (group only)\n"
         "/privacy - show or hide yourself in rankings"
     )
+
+
+@router.poll_answer()
+async def on_poll_answer(
+    poll_answer: PollAnswer, session: AsyncSession
+) -> None:
+    """Handle incoming poll votes, changes, and retractions."""
+    await handle_poll_answer(session, poll_answer=poll_answer)

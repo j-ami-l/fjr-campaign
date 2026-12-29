@@ -10,6 +10,7 @@ async def upsert_user(
     telegram_id: int,
     first_name: str,
     username: str | None,
+    commit: bool = True,
 ) -> User:
     """Create or update a Telegram user record by telegram_id."""
     result = await session.execute(
@@ -27,6 +28,9 @@ async def upsert_user(
         user.first_name = first_name
         user.username = username
 
-    await session.commit()
-    await session.refresh(user)
+    if commit:
+        await session.commit()
+        await session.refresh(user)
+    else:
+        await session.flush()
     return user
