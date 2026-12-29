@@ -25,3 +25,9 @@ def test_settings_rejects_invalid_timezone() -> None:
     """Settings rejects unknown IANA timezone strings."""
     with pytest.raises(ValidationError):
         Settings(_env_file=None, timezone="Invalid/Zone")
+
+
+def test_settings_empty_group_chat_id_defaults_to_zero() -> None:
+    """An empty GROUP_CHAT_ID string (as in .env.example) parses as 0."""
+    settings = Settings(_env_file=None, group_chat_id="")
+    assert settings.group_chat_id == 0

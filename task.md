@@ -1,15 +1,15 @@
 # Tasks
 
 ## 1. Foundation
-- [ ] Create the repo, virtual environment, `.gitignore`, `.env.example`, `requirements.txt`
-- [ ] Add `config.py` and `GET /health`
-- [ ] Deploy to Render
+- [x] Create the repo, virtual environment, `.gitignore`, `.env.example`, `requirements.txt`
+- [x] Add `config.py` and `GET /health`
+- [x] Deploy to Render
 - **Check:** the public `/health` URL responds
 
 ## 2. Database
-- [ ] Create the Neon project
-- [ ] Add `db.py` and `models.py` with all constraints
-- [ ] Set up Alembic and run the first migration
+- [x] Create the Neon project
+- [x] Add `db.py` and `models.py` with all constraints
+- [x] Set up Alembic and run the first migration
 - **Check:** tables exist in Neon; a duplicate `(chat_id, prayer_date)` is rejected
 
 ## 3. Telegram

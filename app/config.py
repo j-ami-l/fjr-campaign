@@ -22,6 +22,14 @@ class Settings(BaseSettings):
     timezone: str = "Asia/Dhaka"
     base_url: str = ""
 
+    @field_validator("group_chat_id", mode="before")
+    @classmethod
+    def empty_group_chat_id_to_zero(cls, value: object) -> object:
+        """Treat an empty GROUP_CHAT_ID env var as 0 until configured."""
+        if value == "" or value is None:
+            return 0
+        return value
+
     @field_validator("timezone")
     @classmethod
     def validate_timezone(cls, value: str) -> str:
