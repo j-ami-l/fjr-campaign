@@ -30,9 +30,9 @@
 - **Check:** 3 days of polls, no misses or duplicates
 
 ## 6. Statistics
-- [ ] Write streak and score tests first
-- [ ] Add `/me`, `/streak`, `/leaderboard`, `/privacy`
-- [ ] Add the weekly leaderboard job and schedule it
+- [x] Write streak and score tests first
+- [x] Add `/me`, `/streak`, `/leaderboard`, `/privacy`
+- [x] Add the weekly leaderboard job and schedule it
 - **Check:** results match a hand calculation
 
 ## 7. Launch

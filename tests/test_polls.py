@@ -68,6 +68,7 @@ async def test_post_daily_fajr_poll_reserves_row_then_sends() -> None:
 
     async def fake_send_poll(**kwargs: object) -> SimpleNamespace:
         events.append("send_poll")
+        assert kwargs["message_thread_id"] == 42
         assert kwargs["is_anonymous"] is False
         assert kwargs["allows_multiple_answers"] is False
         assert kwargs["open_period"] == 7200
@@ -85,6 +86,7 @@ async def test_post_daily_fajr_poll_reserves_row_then_sends() -> None:
         bot,
         chat_id=-100123,
         tz=ZoneInfo("Asia/Dhaka"),
+        message_thread_id=42,
         now=now,
     )
 

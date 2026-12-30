@@ -86,6 +86,7 @@ async def trigger_fajr_poll(
         bot,
         chat_id=settings.group_chat_id,
         tz=settings.tz,
+        message_thread_id=settings.group_topic_id,
     )
 
 
@@ -109,5 +110,9 @@ async def trigger_weekly_leaderboard(
         tz=settings.tz,
     )
     bot = get_bot()
-    await bot.send_message(chat_id=settings.group_chat_id, text=text)
+    await bot.send_message(
+        chat_id=settings.group_chat_id,
+        message_thread_id=settings.group_topic_id,
+        text=text,
+    )
     return {"status": "posted"}

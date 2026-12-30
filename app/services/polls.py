@@ -24,6 +24,7 @@ async def post_daily_fajr_poll(
     *,
     chat_id: int,
     tz: ZoneInfo,
+    message_thread_id: int | None = None,
     now: datetime | None = None,
 ) -> dict[str, str | int]:
     """Reserve today's poll row, send the Telegram poll, and update status."""
@@ -66,6 +67,7 @@ async def post_daily_fajr_poll(
     try:
         message = await bot.send_poll(
             chat_id=chat_id,
+            message_thread_id=message_thread_id,
             question=POLL_QUESTION,
             options=POLL_OPTIONS,
             is_anonymous=False,

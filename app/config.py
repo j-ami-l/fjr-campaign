@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     webhook_secret: str = ""
     job_secret: str = ""
     group_chat_id: int = 0
+    group_topic_id: int | None = None
     timezone: str = "Asia/Dhaka"
     base_url: str = ""
 
@@ -28,6 +29,14 @@ class Settings(BaseSettings):
         """Treat an empty GROUP_CHAT_ID env var as 0 until configured."""
         if value == "" or value is None:
             return 0
+        return value
+
+    @field_validator("group_topic_id", mode="before")
+    @classmethod
+    def empty_group_topic_id_to_none(cls, value: object) -> object:
+        """Treat an empty or zero GROUP_TOPIC_ID env var as None."""
+        if value == "" or value is None or value == 0 or value == "0":
+            return None
         return value
 
     @field_validator("timezone")
